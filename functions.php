@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'POWERPLUG_VERSION', '2.20.1' );
+define( 'POWERPLUG_VERSION', '2.21.0' );
 define( 'POWERPLUG_DIR', trailingslashit( get_template_directory() ) );
 define( 'POWERPLUG_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -371,4 +371,107 @@ add_action(
 		}
 	},
 	20
+);
+
+
+/**
+ * Fallback primary navigation.
+ *
+ * When no menu is assigned to the "primary" location, wp_nav_menu() would
+ * otherwise output nothing, leaving the top navigation bar as an empty blank
+ * strip. This renders a sensible default (Home, Shop, top product categories,
+ * About, Contact) so the header is always balanced and usable.
+ *
+ * @param array<string,mixed> $args wp_nav_menu args.
+ */
+function powerplug_primary_menu_fallback( $args = array() ): string {
+	$args     = is_array( $args ) ? $args : (array) $args;
+	$menu_id  = isset( $args['menu_id'] ) ? (string) $args['menu_id'] : 'pp-primary-menu';
+	$menu_cls = isset( $args['menu_class'] ) ? (string) $args['menu_class'] : 'pp-primary__menu';
+	$shop     = function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+
+	$items   = array();
+	$items[] = array( home_url( '/' ), __( 'Home', 'powerplug' ) );
+	$items[] = array( $shop, __( 'Shop', 'powerplug' ) );
+
+	if ( function_exists( 'get_terms' ) && taxonomy_exists( 'product_cat' ) ) {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => true,
+				'number'     => 6,
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+				'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+			)
+		);
+		if ( is_array( $terms ) ) {
+			foreach ( $terms as $pp_t ) {
+				$pp_link = get_term_link( $pp_t );
+				if ( is_wp_error( $pp_link ) === false ) {
+					$items[] = array( (string) $pp_link, (string) $pp_t->name );
+				}
+			}
+		}
+	}
+
+	$items[] = array( home_url( '/about-us/' ), __( 'About Us', 'powerplug' ) );
+	$items[] = array( home_url( '/contact-us/' ), __( 'Contact', 'powerplug' ) );
+
+	$html = '<ul id="' . esc_attr( $menu_id ) . '" class="' . esc_attr( $menu_cls ) . '">';
+	foreach ( $items as $it ) {
+		$html .= '<li class="menu-item"><a href="' . esc_url( $it[0] ) . '">' . esc_html( (string) $it[1] ) . '</a></li>';
+	}
+	$html .= '</ul>';
+
+	$echo = ( ! array_key_exists( 'echo', $args ) ) || ! empty( $args['echo'] );
+	if ( $echo ) {
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* above.
+		return '';
+	}
+	return $html;
+}
+
+/**
+ * One-time refresh of the Shipping & Delivery Policy page content.
+ *
+ * Updates only that single page from the bundled starter HTML, so manual edits
+ * to other pages are never touched. Bump the option key to push a new revision.
+ */
+add_action(
+	'admin_init',
+	static function (): void {
+		if ( get_option( 'powerplug_shipping_policy_v2' ) === 'done' ) {
+			return;
+		}
+		$html_path = get_template_directory() . '/starter/pages/shipping-delivery-policy.html';
+		if ( ! file_exists( $html_path ) ) {
+			return;
+		}
+		$html = (string) file_get_contents( $html_path );
+		if ( '' === trim( $html ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'shipping-delivery-policy' );
+		if ( $page instanceof \WP_Post ) {
+			wp_update_post(
+				array(
+					'ID'           => (int) $page->ID,
+					'post_content' => $html,
+					'post_status'  => 'publish',
+				)
+			);
+		} else {
+			wp_insert_post(
+				array(
+					'post_title'   => 'Shipping & Delivery Policy',
+					'post_name'    => 'shipping-delivery-policy',
+					'post_content' => $html,
+					'post_status'  => 'publish',
+					'post_type'    => 'page',
+				)
+			);
+		}
+		update_option( 'powerplug_shipping_policy_v2', 'done' );
+	}
 );

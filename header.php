@@ -91,7 +91,7 @@ $pp_action  = home_url( '/' );
 							'container'      => false,
 							'menu_id'        => 'pp-primary-menu',
 							'menu_class'     => 'pp-primary__menu',
-							'fallback_cb'    => false,
+							'fallback_cb'    => 'powerplug_primary_menu_fallback',
 							'depth'          => 2,
 						)
 					);
