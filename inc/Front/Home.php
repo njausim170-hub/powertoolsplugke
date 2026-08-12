@@ -37,7 +37,7 @@ final class Home {
 			<div class="pp-hero__inner">
 				<div class="pp-hero__copy">
 					<p class="pp-hero__eyebrow"><?php esc_html_e( 'Nairobi · Nationwide delivery · M-Pesa', 'powerplug' ); ?></p>
-					<h1 class="pp-hero__title"><?php esc_html_e( 'Genuine Power Tools & Industrial Equipment in Kenya', 'powerplug' ); ?></h1>
+					<h1 class="pp-hero__title"><?php esc_html_e( 'Power Tools & Industrial Equipment in Kenya', 'powerplug' ); ?></h1>
 					<p class="pp-hero__sub"><?php esc_html_e( 'Makita, Bosch, DeWalt, Ingco & Total — warranty-backed, dispatched same day in Nairobi.', 'powerplug' ); ?></p>
 					<div class="pp-hero__cta">
 						<a class="button" href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop all tools', 'powerplug' ); ?></a>
@@ -110,7 +110,7 @@ final class Home {
         echo '<div class="pp-catscroll" data-pp-catscroll><div class="pp-catscroll__track">';
         foreach ( $terms as $t ) {
             $thumb_id = get_term_meta( $t->term_id, 'thumbnail_id', true );
-            $img      = $thumb_id ? wp_get_attachment_image( (int) $thumb_id, 'medium', false, array( 'loading' => 'lazy' ) ) : '<span class="pp-cat-card__ph" aria-hidden="true"></span>';
+            $img      = $thumb_id ? wp_get_attachment_image( (int) $thumb_id, 'medium', false, array( 'loading' => 'lazy' ) ) : self::category_fallback_image( (string) $t->slug, (string) $t->name );
             printf(
                 '<a class="pp-cat-card" href="%s"><span class="pp-cat-card__img">%s</span><span class="pp-cat-card__name">%s</span><span class="pp-cat-card__count">%d %s</span></a>',
                 esc_url( (string) get_term_link( $t ) ),
@@ -123,6 +123,23 @@ final class Home {
         echo '</div></div>';
         echo '</div></section>';
     }
+
+	public static function category_fallback_image( string $slug, string $name ): string {
+		$slug = sanitize_title( $slug );
+		$dir  = get_template_directory() . '/assets/img/categories/';
+		$uri  = get_template_directory_uri() . '/assets/img/categories/';
+		if ( '' !== $slug ) {
+			foreach ( array( 'webp', 'jpg', 'png' ) as $ext ) {
+				if ( file_exists( $dir . $slug . '.' . $ext ) ) {
+					return sprintf( '<img src="%s" alt="%s" loading="lazy" decoding="async" width="320" height="320" />', esc_url( $uri . $slug . '.' . $ext ), esc_attr( $name ) );
+				}
+			}
+		}
+		if ( file_exists( $dir . 'default.jpg' ) ) {
+			return sprintf( '<img src="%s" alt="%s" loading="lazy" decoding="async" width="320" height="320" />', esc_url( $uri . 'default.jpg' ), esc_attr( $name ) );
+		}
+		return '<span class="pp-cat-card__ph" aria-hidden="true"></span>';
+	}
 
 	public static function shop_by_brand(): void {
 		$pp_brand_raw = trim( (string) get_theme_mod( 'pp_brands', 'Total, Ingco, Maxmech, DCA' ) ); $brands = array_filter( array_map( 'trim', explode( ',', $pp_brand_raw ) ) ); if ( empty( $brands ) ) { $brands = array( 'Total', 'Ingco', 'Maxmech', 'DCA' ); }
@@ -184,7 +201,7 @@ final class Home {
                 continue;
             }
             $d_title = ( 1 === $i ) ? __( 'Power Tools, Solar & Generators', 'powerplug' ) : '';
-            $d_sub   = ( 1 === $i ) ? __( 'Genuine, warranty-backed equipment. Nationwide delivery and M-Pesa.', 'powerplug' ) : '';
+            $d_sub   = ( 1 === $i ) ? __( 'Warranty-backed equipment. Nationwide delivery and M-Pesa.', 'powerplug' ) : '';
             $d_btn   = ( 1 === $i ) ? __( 'Shop all products', 'powerplug' ) : '';
             $slides[] = array(
                 'img'   => $img,
@@ -349,8 +366,8 @@ if ( 'rand' === $order ) {
 
 	public static function why_choose_us(): void {
 		$points = [
-			[ 'Genuine & warranty-backed', 'We source only from reputable manufacturers and distributors.' ],
-			[ 'Same-day Nairobi dispatch', 'Order before 5:00 PM for same-day dispatch; countrywide in 1–3 days.' ],
+			[ 'Warranty-backed', 'We source only from reputable manufacturers and distributors.' ],
+			[ 'Countrywide delivery', 'Delivery countrywide within 1–5 days.' ],
 			[ 'M-Pesa & pay on delivery', 'Pay the way that suits you — securely.' ],
 			[ 'Expert support', 'Our team knows these tools inside out and helps you choose right.' ],
 		];
@@ -363,8 +380,8 @@ if ( 'rand' === $order ) {
 
 	public static function faq(): void {
 		$faqs = [
-			[ 'Are your tools genuine?', 'Yes. Every item is sourced from reputable manufacturers and distributors, and is warranty-backed.' ],
-			[ 'Do you deliver countrywide?', 'Yes. Delivery is KSh 300 within Nairobi and KSh 1,000 to the rest of Kenya, with Nairobi same/next day and countrywide in 1–3 business days.' ],
+			[ 'Are your products warranty-backed?', 'Yes. Every item is sourced from reputable manufacturers and distributors, and is warranty-backed.' ],
+			[ 'Do you deliver countrywide?', 'Yes. Delivery is KSh 300 within Nairobi and KSh 500 to the rest of Kenya, with Nairobi same/next day and countrywide in 1–5 business days.' ],
 			[ 'What payment methods do you accept?', 'M-Pesa, bank transfer and pay-on-delivery where available.' ],
 			[ 'Can I return an item?', 'Yes, unused items in original packaging within 7 days. Faulty items are replaced or refunded at our cost.' ],
 		];
@@ -401,10 +418,10 @@ if ( 'rand' === $order ) {
 
 	public static function trust_strip(): void {
 		$items = array(
-			__( 'Genuine & warranty-backed products', 'powerplug' ),
+			__( 'Warranty-backed products', 'powerplug' ),
 			__( 'Physical shop on Tom Mboya St, Nairobi', 'powerplug' ),
 			__( 'Secure payment: M-Pesa or Pay on delivery', 'powerplug' ),
-			__( 'Nationwide delivery in 1–3 days', 'powerplug' ),
+			__( 'Nationwide delivery in 1–5 days', 'powerplug' ),
 		);
 		echo '<section class="pp-trust-strip" aria-label="' . esc_attr__( 'Why shop with Power Tools Plug', 'powerplug' ) . '"><div class="pp-container pp-trust-strip__grid">';
 		foreach ( $items as $it ) {

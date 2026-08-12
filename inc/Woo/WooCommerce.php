@@ -67,7 +67,7 @@ final class WooCommerce implements Bootable {
 
 	public function trust_badges(): void {
 		$badges = [
-			__( 'Genuine & warranty-backed', 'powerplug' ),
+			__( 'Warranty-backed', 'powerplug' ),
 			__( 'Nationwide delivery', 'powerplug' ),
 			__( 'M-Pesa & Pay on delivery', 'powerplug' ),
 		];
@@ -80,7 +80,7 @@ final class WooCommerce implements Bootable {
 
 	public function delivery_estimate(): void {
 		echo '<p class="pp-delivery">' .
-			esc_html__( 'Delivery: KSh 300 within Nairobi, KSh 1,000 outside Nairobi. Order before 5:00 PM for same-day dispatch in Nairobi; countrywide in 1–3 business days.', 'powerplug' ) .
+			esc_html__( 'Delivery: KSh 300 within Nairobi, KSh 500 outside Nairobi. Countrywide delivery in 1–5 business days.', 'powerplug' ) .
 			'</p>';
 	}
 

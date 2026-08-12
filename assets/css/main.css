@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .pp-grid--why{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .pp-cat-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px;border:1px solid var(--pp-line);border-radius:var(--pp-radius);background:var(--pp-surface);transition:transform .15s,box-shadow .15s}
 .pp-cat-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
-.pp-cat-card__img img,.pp-cat-card__ph{width:96px;height:96px;object-fit:contain;display:block;background:var(--pp-surface-muted);border-radius:10px}
+.pp-cat-card__img img,.pp-cat-card__ph{width:112px;height:112px;object-fit:cover;display:block;background:var(--pp-surface-muted);border-radius:12px}
 .pp-cat-card__name{font-weight:600}.pp-cat-card__count{font-size:.8rem;color:var(--pp-text-muted)}
 .pp-brands{display:flex;gap:12px;flex-wrap:wrap}
 .pp-brand-chip{padding:12px 24px;border:1px solid var(--pp-line);border-radius:999px;background:var(--pp-surface);font-weight:700}
@@ -249,10 +249,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pp-topbar__contact a:hover{color:#fff}
 .pp-header__sticky{position:sticky;top:0;z-index:100;background:var(--pp-surface);transition:box-shadow .2s ease}
 .pp-header__sticky.is-stuck{box-shadow:var(--pp-shadow-md)}
-.pp-headbar__inner{display:flex;align-items:center;gap:24px;min-height:76px}
+.pp-headbar__inner{display:flex;align-items:center;gap:24px;min-height:94px}
 .pp-headbar__brand{flex:0 0 auto;display:flex;align-items:center}
-.pp-headbar__brand .custom-logo{max-height:52px;width:auto}
-.pp-logo-text{font-family:var(--pp-display);font-weight:800;font-size:1.35rem;color:var(--pp-ink)}
+.pp-headbar__brand .custom-logo{max-height:74px;width:auto}
+.pp-logo-text{font-family:var(--pp-display);font-weight:800;font-size:1.6rem;color:var(--pp-ink)}
 .pp-search{position:relative;flex:1 1 auto;max-width:680px;display:flex}
 .pp-search__input{flex:1 1 auto;height:48px;border:2px solid var(--pp-brand);border-right:0;border-radius:var(--pp-radius-sm) 0 0 var(--pp-radius-sm);padding:0 16px;font-size:.95rem;outline:none;background:var(--pp-surface);color:var(--pp-text)}
 .pp-search__btn{flex:0 0 auto;width:56px;border:0;background:var(--pp-brand);color:#fff;border-radius:0 var(--pp-radius-sm) var(--pp-radius-sm) 0;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -380,7 +380,7 @@ body.pp-minicart-open{overflow:hidden}
   .pp-headbar__brand{order:1}
   .pp-headbar__actions{order:2;margin-left:auto;gap:4px}
   .pp-search{order:3;flex:1 1 100%;max-width:100%}
-  .pp-headbar__brand .custom-logo{max-height:42px}
+  .pp-headbar__brand .custom-logo{max-height:56px}
 }
 
 
@@ -407,7 +407,7 @@ body.pp-minicart-open{overflow:hidden}
   .pp-burger{display:inline-flex;order:0}
   .pp-headbar__inner{flex-wrap:wrap;gap:8px;min-height:56px;padding-top:8px;padding-bottom:8px}
   .pp-headbar__brand{order:1;margin-right:auto}
-  .pp-headbar__brand .custom-logo{max-height:40px}
+  .pp-headbar__brand .custom-logo{max-height:52px}
   .pp-headbar__actions{order:2;margin-left:0;gap:2px}
   .pp-search{order:3;flex:1 1 100%;max-width:100%}
   .pp-navbar{border:0;min-height:0;background:transparent}
