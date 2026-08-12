@@ -200,9 +200,19 @@ final class Home {
             if ( strlen( $img ) === 0 ) {
                 continue;
             }
-            $d_title = ( 1 === $i ) ? __( 'Power Tools, Solar & Generators', 'powerplug' ) : '';
-            $d_sub   = ( 1 === $i ) ? __( 'Warranty-backed equipment. Nationwide delivery and M-Pesa.', 'powerplug' ) : '';
-            $d_btn   = ( 1 === $i ) ? __( 'Shop all products', 'powerplug' ) : '';
+            $pp_cap_titles = array(
+                1 => __( 'Power Tools, Solar & Generators', 'powerplug' ),
+                2 => __( 'Pay on Delivery, Countrywide', 'powerplug' ),
+                3 => __( 'Visit Our Nairobi Shop', 'powerplug' ),
+            );
+            $pp_cap_subs = array(
+                1 => __( 'Warranty-backed equipment. Nationwide delivery and M-Pesa.', 'powerplug' ),
+                2 => __( 'Order today and pay when it arrives — M-Pesa or cash on delivery.', 'powerplug' ),
+                3 => __( 'See stock in person at Magomano House, Tom Mboya Street, Nairobi.', 'powerplug' ),
+            );
+            $d_title = isset( $pp_cap_titles[ $i ] ) ? $pp_cap_titles[ $i ] : '';
+            $d_sub   = isset( $pp_cap_subs[ $i ] ) ? $pp_cap_subs[ $i ] : '';
+            $d_btn   = ( strlen( $d_title ) > 0 ) ? __( 'Shop all products', 'powerplug' ) : '';
             $slides[] = array(
                 'img'   => $img,
                 'title' => (string) get_theme_mod( 'pp_slide_' . $i . '_title', $d_title ),
