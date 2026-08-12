@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'POWERPLUG_VERSION', '2.21.0' );
+define( 'POWERPLUG_VERSION', '2.21.1' );
 define( 'POWERPLUG_DIR', trailingslashit( get_template_directory() ) );
 define( 'POWERPLUG_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -395,15 +395,22 @@ function powerplug_primary_menu_fallback( $args = array() ): string {
 	$items[] = array( $shop, __( 'Shop', 'powerplug' ) );
 
 	if ( function_exists( 'get_terms' ) && taxonomy_exists( 'product_cat' ) ) {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'product_cat',
-				'hide_empty' => true,
-				'number'     => 6,
-				'orderby'    => 'count',
-				'order'      => 'DESC',
-				'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
-			)
+		$terms = \PowerPlug\Support\Cache::remember(
+			'pp_navfallback_cats_6',
+			6 * HOUR_IN_SECONDS,
+			static function () {
+				$r = get_terms(
+					array(
+						'taxonomy'   => 'product_cat',
+						'hide_empty' => true,
+						'number'     => 6,
+						'orderby'    => 'count',
+						'order'      => 'DESC',
+						'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+					)
+				);
+				return is_array( $r ) ? $r : array();
+			}
 		);
 		if ( is_array( $terms ) ) {
 			foreach ( $terms as $pp_t ) {
