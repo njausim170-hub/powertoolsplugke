@@ -28,7 +28,8 @@ final class Customizer implements Bootable {
 			'pp_address'       => 'Magomano House, 1st Floor, Room 10D, Tom Mboya Street, Nairobi',
 			'pp_gbp_url'       => '',
 				'pp_priority_cat'  => 'incubators',
-			'pp_topbar_notice' => 'Warranty-backed power tools & equipment  |  Pay by M-Pesa or on delivery',
+			'pp_topbar_notice' => 'Power tools, solar & equipment  |  Pay by M-Pesa or on delivery',
+			'pp_default_warranty' => 'Manufacturer warranty where applicable. Warranty terms vary by product and are confirmed before purchase.',
 				'pp_wa_order_msg'  => 'Hi Power Tools Plug, I would like to order: {product} ({url})',
 		];
 	}
@@ -73,6 +74,9 @@ final class Customizer implements Bootable {
 
 		$wp->add_setting( 'pp_wa_order_msg', [ 'default' => 'Hi Power Tools Plug, I would like to order: {product} ({url})', 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'refresh' ] );
 		$wp->add_control( 'pp_wa_order_msg', [ 'label' => __( 'WhatsApp order message', 'powerplug' ), 'description' => __( 'Prefilled text for the Order on WhatsApp buttons. Use {product} for the product name and {url} for its link.', 'powerplug' ), 'section' => 'pp_contact', 'type' => 'textarea' ] );
+
+		$wp->add_setting( 'pp_default_warranty', [ 'default' => $defaults['pp_default_warranty'], 'sanitize_callback' => 'sanitize_textarea_field', 'transport' => 'refresh' ] );
+		$wp->add_control( 'pp_default_warranty', [ 'label' => __( 'Default warranty statement', 'powerplug' ), 'description' => __( 'Shown on product pages that have no specific warranty terms set. Keep it accurate for the products you actually offer.', 'powerplug' ), 'section' => 'pp_contact', 'type' => 'textarea' ] );
 
 		$this->register_hero( $wp );
 		$this->register_home( $wp );

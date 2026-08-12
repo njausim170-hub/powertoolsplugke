@@ -35,7 +35,7 @@ a{color:var(--pp-ink);text-decoration:none}a:hover{color:var(--pp-brand)}
 .pp-trust{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
 .pp-trust li{padding-left:24px;position:relative;color:var(--pp-text-muted)}
 .pp-trust li::before{content:"✓";position:absolute;left:0;color:var(--pp-success);font-weight:700}
-.pp-delivery{background:var(--pp-surface-muted);border:1px solid var(--pp-line);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.pp-delivery{background:var(--pp-surface-muted);border:1px solid var(--pp-line);border-radius:10px;padding:12px 14px;font-size:.9rem}.pp-warranty{margin:8px 0 0;font-size:.92rem;color:var(--pp-text-muted,#556)}.pp-warranty strong{color:var(--pp-text);font-weight:700}
 /* Sticky ATC */
 .pp-sticky-atc{position:fixed;left:0;right:0;bottom:0;z-index:200;display:none;align-items:center;gap:12px;padding:12px var(--pp-gap);background:var(--pp-surface);border-top:1px solid var(--pp-line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
 .pp-sticky-atc.is-visible{display:flex}
