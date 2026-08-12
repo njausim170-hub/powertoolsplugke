@@ -38,7 +38,7 @@ final class Home {
 				<div class="pp-hero__copy">
 					<p class="pp-hero__eyebrow"><?php esc_html_e( 'Nairobi · Nationwide delivery · M-Pesa', 'powerplug' ); ?></p>
 					<h1 class="pp-hero__title"><?php esc_html_e( 'Power Tools & Industrial Equipment in Kenya', 'powerplug' ); ?></h1>
-					<p class="pp-hero__sub"><?php esc_html_e( 'Makita, Bosch, DeWalt, Ingco & Total — warranty-backed, dispatched same day in Nairobi.', 'powerplug' ); ?></p>
+					<p class="pp-hero__sub"><?php esc_html_e( 'Makita, Bosch, DeWalt, Ingco & Total — warranty where applicable, dispatched same day in Nairobi.', 'powerplug' ); ?></p>
 					<div class="pp-hero__cta">
 						<a class="button" href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop all tools', 'powerplug' ); ?></a>
 						<a class="button button-ghost" href="https://wa.me/<?php echo esc_attr( preg_replace( '/[^0-9]/', '', \PowerPlug\Customizer\Customizer::val( 'pp_whatsapp' ) ) ); ?>" rel="noopener"><?php esc_html_e( 'Chat on WhatsApp', 'powerplug' ); ?></a>
@@ -206,7 +206,7 @@ final class Home {
                 3 => __( 'Visit Our Nairobi Shop', 'powerplug' ),
             );
             $pp_cap_subs = array(
-                1 => __( 'Warranty-backed equipment. Nationwide delivery and M-Pesa.', 'powerplug' ),
+                1 => __( 'Warranty where applicable. Nationwide delivery and M-Pesa.', 'powerplug' ),
                 2 => __( 'Order today and pay when it arrives — M-Pesa or cash on delivery.', 'powerplug' ),
                 3 => __( 'See stock in person at Magomano House, Tom Mboya Street, Nairobi.', 'powerplug' ),
             );
@@ -376,7 +376,7 @@ if ( 'rand' === $order ) {
 
 	public static function why_choose_us(): void {
 		$points = [
-			[ 'Warranty-backed', 'We source only from reputable manufacturers and distributors.' ],
+			[ 'Warranty where applicable', 'We source only from reputable manufacturers and distributors.' ],
 			[ 'Countrywide delivery', 'Delivery countrywide within 1–5 days.' ],
 			[ 'M-Pesa & pay on delivery', 'Pay the way that suits you — securely.' ],
 			[ 'Expert support', 'Our team knows these tools inside out and helps you choose right.' ],
@@ -390,7 +390,7 @@ if ( 'rand' === $order ) {
 
 	public static function faq(): void {
 		$faqs = [
-			[ 'Are your products warranty-backed?', 'Yes. Every item is sourced from reputable manufacturers and distributors, and is warranty-backed.' ],
+			[ 'Do your products come with a warranty?', 'Warranty terms vary by product. Where a manufacturer warranty applies, it is stated on the product page and honored. Contact us to confirm the warranty for a specific product before you buy.' ],
 			[ 'Do you deliver countrywide?', 'Yes. Delivery is KSh 300 within Nairobi and KSh 500 to the rest of Kenya, with Nairobi same/next day and countrywide in 1–5 business days.' ],
 			[ 'What payment methods do you accept?', 'M-Pesa, bank transfer and pay-on-delivery where available.' ],
 			[ 'Can I return an item?', 'Yes, unused items in original packaging within 7 days. Faulty items are replaced or refunded at our cost.' ],
@@ -428,7 +428,7 @@ if ( 'rand' === $order ) {
 
 	public static function trust_strip(): void {
 		$items = array(
-			__( 'Warranty-backed products', 'powerplug' ),
+			__( 'Warranty where applicable', 'powerplug' ),
 			__( 'Physical shop on Tom Mboya St, Nairobi', 'powerplug' ),
 			__( 'Secure payment: M-Pesa or Pay on delivery', 'powerplug' ),
 			__( 'Nationwide delivery in 1–5 days', 'powerplug' ),

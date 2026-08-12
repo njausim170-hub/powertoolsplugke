@@ -17,6 +17,9 @@ final class WooCommerce implements Bootable {
 		add_action( 'after_setup_theme', [ $this, 'columns' ] );
 		add_action( 'woocommerce_before_shop_loop_item_title', [ $this, 'stock_badge' ], 9 );
 		add_action( 'woocommerce_single_product_summary', [ $this, 'trust_badges' ], 35 );
+			add_action( 'woocommerce_single_product_summary', [ $this, 'warranty_line' ], 34 );
+			add_action( 'woocommerce_product_options_general_product_data', [ $this, 'warranty_field' ] );
+			add_action( 'woocommerce_process_product_meta', [ $this, 'save_warranty' ] );
 		add_action( 'woocommerce_after_add_to_cart_button', [ $this, 'single_whatsapp' ] );
 		add_action( 'woocommerce_single_product_summary', [ $this, 'delivery_estimate' ], 36 );
 		add_action( 'wp_footer', [ $this, 'sticky_atc' ] );
@@ -67,7 +70,6 @@ final class WooCommerce implements Bootable {
 
 	public function trust_badges(): void {
 		$badges = [
-			__( 'Warranty-backed', 'powerplug' ),
 			__( 'Nationwide delivery', 'powerplug' ),
 			__( 'M-Pesa & Pay on delivery', 'powerplug' ),
 		];
@@ -76,6 +78,45 @@ final class WooCommerce implements Bootable {
 			echo '<li>' . esc_html( $b ) . '</li>';
 		}
 		echo '</ul>';
+	}
+
+	public function warranty_line(): void {
+		global $product;
+		if ( ( $product instanceof \WC_Product ) === false ) {
+			return;
+		}
+		$terms = trim( (string) get_post_meta( $product->get_id(), '_pp_warranty', true ) );
+		if ( '' === $terms ) {
+			$terms = \PowerPlug\Customizer\Customizer::val( 'pp_default_warranty' );
+		}
+		if ( '' === $terms ) {
+			return;
+		}
+		echo '<p class="pp-warranty"><strong>' . esc_html__( 'Warranty:', 'powerplug' ) . '</strong> ' . esc_html( $terms ) . '</p>';
+	}
+
+	public function warranty_field(): void {
+		woocommerce_wp_text_input(
+			array(
+				'id'          => '_pp_warranty',
+				'label'       => __( 'Warranty terms', 'powerplug' ),
+				'placeholder' => __( 'e.g. 1-year manufacturer warranty', 'powerplug' ),
+				'desc_tip'    => true,
+				'description' => __( 'Shown on the product page. State the period and who provides it (for example: 6-month seller warranty). Leave blank to show the store default warranty statement, and only if that default is accurate for this product.', 'powerplug' ),
+			)
+		);
+	}
+
+	public function save_warranty( $post_id ): void {
+		$pid = (int) $post_id;
+		if ( 0 === $pid ) {
+			return;
+		}
+		if ( isset( $_POST['_pp_warranty'] ) ) {
+			update_post_meta( $pid, '_pp_warranty', sanitize_text_field( wp_unslash( (string) $_POST['_pp_warranty'] ) ) );
+		} else {
+			delete_post_meta( $pid, '_pp_warranty' );
+		}
 	}
 
 	public function delivery_estimate(): void {

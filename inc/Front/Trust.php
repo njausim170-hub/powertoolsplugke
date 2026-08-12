@@ -35,7 +35,7 @@ final class Trust implements Bootable {
 
 	public function trust_badges( $atts = array() ): string {
 		$badges = array(
-			__( 'Warranty-Backed', 'powerplug' ),
+			__( 'Warranty where applicable', 'powerplug' ),
 			__( 'Secure SSL Checkout', 'powerplug' ),
 			__( 'Fast Countrywide Delivery', 'powerplug' ),
 			__( 'Pay on Delivery', 'powerplug' ),
@@ -54,7 +54,7 @@ final class Trust implements Bootable {
 		$a     = is_array( $atts ) ? $atts : array();
 		$title = isset( $a['title'] ) ? (string) $a['title'] : __( 'Why buy from Power Tools Plug Kenya', 'powerplug' );
 		$reasons = array(
-			array( __( 'Warranty-backed tools', 'powerplug' ), __( 'We stock branded tools and equipment, each backed by warranty.', 'powerplug' ) ),
+			array( __( 'Warranty where applicable', 'powerplug' ), __( 'Branded tools and equipment, with manufacturer warranty where available. Terms vary by product.', 'powerplug' ) ),
 			array( __( 'A real shop you can visit', 'powerplug' ), __( 'Come see stock in person at Magomano House, Tom Mboya Street, Nairobi. We are a physical business, not only a website.', 'powerplug' ) ),
 			array( __( 'Pay on delivery', 'powerplug' ), __( 'Inspect your order first, then pay by M-Pesa or cash on delivery. Your money stays safe until you receive your item.', 'powerplug' ) ),
 			array( __( 'Countrywide delivery', 'powerplug' ), __( 'We deliver countrywide, typically within 1 to 5 business days.', 'powerplug' ) ),
